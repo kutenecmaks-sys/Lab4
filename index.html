@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №4 - Варіант 5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="student-info">
+                <p>Студент: <span id="display-name">Кутенець Максим</span></p>
+                <p>Група: <span id="display-group">ТР-43</span></p>
+            </div>
+            <h1>Лабораторна робота №4 - інтерактивний тест</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="registration-section">
+            <h2>Реєстрація на тест</h2>
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="username">ПІБ Студента:</label>
+                    <input type="text" id="username" name="username" placeholder="Іванов Іван" required minlength="3">
+                    <span class="error-msg" id="name-error"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="group">Група (формат АА-00):</label>
+                    <input type="text" id="group" name="group" placeholder="ІО-20" required pattern="[А-ЯІЇЄ]{2}-\d{2}">
+                    <span class="error-msg" id="group-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Рівень складності:</label>
+                    <select id="difficulty" name="difficulty" required>
+                        <option value="" disabled selected>Оберіть рівень</option>
+                        <option value="easy">Початковий</option>
+                        <option value="medium">Середній</option>
+                        <option value="hard">Складний</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn primary">Розпочати тест</button>
+            </form>
+        </section>
+
+        <section id="quiz-section" class="hidden">
+            <div class="quiz-header">
+                <h3>Питання <span id="current-question-num">1</span> / <span id="total-questions">10</span></h3>
+                <div id="timer">Час: <span id="time-spent">00:00</span></div>
+            </div>
+            
+            <div id="question-container">
+                </div>
+
+            <div class="controls">
+                <button id="next-btn" class="btn primary">Наступне питання</button>
+            </div>
+        </section>
+
+        <section id="result-section" class="hidden">
+            <h2>Результати тестування</h2>
+            <p class="score-display">Ваш результат: <span id="final-score">0</span> балів</p>
+            <p>Рівень: <span id="final-level">-</span></p>
+            
+            <div id="result-details"></div>
+
+            <button id="restart-btn" class="btn secondary">Пройти ще раз</button>
+            <button id="clear-history-btn" class="btn danger">Очистити історію</button>
+
+            <h3>Історія проходжень (LocalStorage)</h3>
+            <ul id="history-list"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Лабораторна робота №4. Варіант 5.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
